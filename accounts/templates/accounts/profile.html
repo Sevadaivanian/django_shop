@@ -1,0 +1,58 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Личный кабинет | CyberShop{% endblock %}
+
+{% block content %}
+<div class="glass-panel">
+    <div class="profile-header">
+        <div class="profile-title">
+            <h2>Личный кабинет</h2>
+            <p class="profile-email">Пользователь: <strong>{{ user.username }}</strong> ({{ user.email }})</p>
+        </div>
+        <div>
+            <span style="color: var(--text-secondary); font-size: 0.9rem;">Имя: {{ user.first_name }} {{ user.last_name }}</span>
+        </div>
+    </div>
+
+    <h3 class="mb-4">История ваших заказов</h3>
+
+    {% if orders %}
+        {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-id">Заказ #{{ order.id }}</span>
+                    <div>
+                        <span class="order-date">{{ order.created|date:"d.m.Y H:i" }}</span>
+                        {% if order.paid %}
+                            <span class="order-status paid" style="margin-left: 10px;">Оплачен</span>
+                        {% else %}
+                            <span class="order-status pending" style="margin-left: 10px;">В обработке</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <ul class="order-items-list">
+                    {% for item in order.items.all %}
+                        <li class="order-item-row">
+                            <span>{{ item.product.name }} ({{ item.quantity }} шт. × {{ item.price }} ₽)</span>
+                            <span>{{ item.get_cost }} ₽</span>
+                        </li>
+                    {% endfor %}
+                    <li class="order-total-row">
+                        <span>Итого</span>
+                        <span style="color: var(--accent-primary); font-size: 1.1rem;">{{ order.get_total_cost }} ₽</span>
+                    </li>
+                </ul>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state" style="padding: 2rem 0;">
+            <div class="empty-state-icon">📦</div>
+            <h4 class="empty-state-title">У вас пока нет заказов</h4>
+            <p class="mb-4">Как только вы оформите свой первый заказ, он появится здесь.</p>
+            <a href="{% url 'shop:product_list' %}" class="btn btn-primary">Перейти к покупкам</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

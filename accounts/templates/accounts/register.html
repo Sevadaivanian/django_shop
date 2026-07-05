@@ -1,0 +1,47 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Регистрация | CyberShop{% endblock %}
+
+{% block content %}
+<div class="glass-panel form-container-small">
+    <h1 class="form-title">Регистрация</h1>
+    
+    <form action="." method="post" class="register-form">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <ul class="form-errors">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <span style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-top: 0.25rem;">
+                        {{ field.help_text }}
+                    </span>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Зарегистрироваться</button>
+        </div>
+    </form>
+    
+    <div class="form-footer-link">
+        Уже зарегистрированы? <a href="{% url 'accounts:login' %}">Войти</a>
+    </div>
+</div>
+{% endblock %}

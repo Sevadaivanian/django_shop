@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django local database
+db.sqlite3
+
+# Django media files (uploaded products)
+media/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.project
+.pydevproject
+.DS_Store
+Thumbs.db
+
+# Pip log files
+pip-log.txt
+pip-delete-this-directory.txt

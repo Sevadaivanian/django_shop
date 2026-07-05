@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Вход | CyberShop{% endblock %}
+
+{% block content %}
+<div class="glass-panel form-container-small">
+    <h1 class="form-title">Вход в систему</h1>
+    
+    <form action="." method="post" class="login-form">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <div class="form-errors">
+                Неверное имя пользователя или пароль. Пожалуйста, попробуйте еще раз.
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="id_username">Имя пользователя (логин)</label>
+            <input type="text" name="username" autofocus maxlength="150" required id="id_username" class="form-input" placeholder="Введите ваш логин">
+        </div>
+
+        <div class="form-group">
+            <label for="id_password">Пароль</label>
+            <input type="password" name="password" required id="id_password" class="form-input" placeholder="Введите ваш пароль">
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+        </div>
+    </form>
+    
+    <div class="form-footer-link">
+        Еще нет аккаунта? <a href="{% url 'accounts:register' %}">Зарегистрироваться</a>
+    </div>
+</div>
+{% endblock %}
